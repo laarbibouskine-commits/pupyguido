@@ -47,11 +47,6 @@
   ],
   "sources": [
     {
-      "org": "Dogs Trust",
-      "title": "Dog diet and nutrition",
-      "url": "https://www.dogstrust.org.uk/dog-advice/health-wellbeing/at-home/diet-and-nutrition"
-    },
-    {
       "org": "VCA Animal Hospitals",
       "title": "Feeding Growing Puppies",
       "url": "https://vcahospitals.com/know-your-pet/feeding-growing-puppies"
@@ -80,6 +75,11 @@
       "org": "AKC",
       "title": "Is Your Puppy Drinking Enough Water?",
       "url": "https://www.akc.org/expert-advice/health/puppy-drinking-enough-water/"
+    },
+    {
+      "org": "Dogs Trust",
+      "title": "Dog diet and nutrition",
+      "url": "https://www.dogstrust.org.uk/dog-advice/health-wellbeing/at-home/diet-and-nutrition"
     },
     {
       "org": "PDSA",

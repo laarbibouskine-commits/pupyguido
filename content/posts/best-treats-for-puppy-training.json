@@ -14,10 +14,10 @@
   ],
   "date": "2026-12-04",
   "readMinutes": 8,
-  "image": "/assets/collar.jpg",
-  "imageAlt": "Golden retriever puppy wearing a blue collar",
-  "midImage": "/assets/night.jpg",
-  "midImageAlt": "Golden retriever puppy on a dark floor looking at the camera",
+  "image": "/assets/blog/og-best-treats-for-puppy-training.jpg",
+  "imageAlt": "PuppyGuido article cover: Best Treats for Puppy Training: What to Choose and How Much",
+  "midImage": "/assets/blog/best-treats-for-puppy-training-infographic.jpg",
+  "midImageAlt": "Infographic: five tips for choosing and using treats when training a puppy",
   "quick": "The best treats for puppy training are small, soft, and quick to eat, and they should be something your puppy really enjoys. Count every treat as part of his daily food rather than adding extra on top. Ask your vet how many treats suit your puppy's age and size, and check ingredients for possible allergies before you start.",
   "faq": [
     {
@@ -62,5 +62,7 @@
       "title": "Mouthing, nipping and puppy biting",
       "url": "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/mouthing-nipping-and-biting"
     }
-  ]
+  ],
+  "coverPhoto": "/assets/blog/cover-best-treats-for-puppy-training.jpg",
+  "coverAlt": "Golden puppy sitting on a floor and licking its nose"
 }

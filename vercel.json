@@ -15,6 +15,26 @@
       "permanent": true
     },
     {
+      "source": "/blog/why-do-puppies-get-the-zoomies",
+      "destination": "/blog/puppy-zoomies/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-do-puppies-get-the-zoomies/",
+      "destination": "/blog/puppy-zoomies/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/puppy-sleep-schedule-and-naps",
+      "destination": "/blog/puppy-nap-and-sleep-schedule/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/puppy-sleep-schedule-and-naps/",
+      "destination": "/blog/puppy-nap-and-sleep-schedule/",
+      "permanent": true
+    },
+    {
       "source": "/go/puppy-plush-teething-toy-set",
       "destination": "https://temu.to/k/ehrwhols6h6",
       "permanent": false

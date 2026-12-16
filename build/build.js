@@ -783,6 +783,11 @@ if (require.main === module) {
       ...(process.env.PRIMARY_REDIRECT_FROM ? [{ source: '/:path*', has: [{ type: 'host', value: process.env.PRIMARY_REDIRECT_FROM }], destination: SITE + '/:path*', permanent: true }] : []),
       { source: '/picks', destination: '/shop/', permanent: true },
       { source: '/picks/', destination: '/shop/', permanent: true },
+      // Duplicate articles merged into the older guide
+      { source: '/blog/why-do-puppies-get-the-zoomies', destination: '/blog/puppy-zoomies/', permanent: true },
+      { source: '/blog/why-do-puppies-get-the-zoomies/', destination: '/blog/puppy-zoomies/', permanent: true },
+      { source: '/blog/puppy-sleep-schedule-and-naps', destination: '/blog/puppy-nap-and-sleep-schedule/', permanent: true },
+      { source: '/blog/puppy-sleep-schedule-and-naps/', destination: '/blog/puppy-nap-and-sleep-schedule/', permanent: true },
       ...products.filter(isAffiliate).flatMap(p => [
         { source: '/go/' + p.slug, destination: p.url, permanent: false },
         { source: '/go/' + p.slug + '/', destination: p.url, permanent: false }

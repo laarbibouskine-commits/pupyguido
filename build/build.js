@@ -262,7 +262,7 @@ function breedPage(br) {
       '<h3>Is it only for ' + esc(br.plural) + '?</h3><p>No. The 12-week plan works for any puppy. The breed notes cover Labrador, French Bulldog and Golden Retriever puppies.</p>' +
       '<h3>Do you use punishment or shouting?</h3><p>Never. Every method is positive and reward-based.</p>' +
       '<h3>Is this veterinary advice?</h3><p>No. It is general educational information. Please ask your vet about health, vaccines, food and exercise for your puppy.</p>' +
-      '<h3>How do I get it?</h3><p>It is a PDF. You get a download link right after payment, by email.</p>' +
+      '<h3>How do I get it?</h3><p>It is a PDF. You get access on Whop right after payment and download it there.</p>' +
       '<p class="lp-cta">' + buy + '</p>' +
       '<p class="lp-fine">Prefer to try first? <a href="/#signup">Get the free New Puppy Survival Guide</a>.</p>' +
       '</div></div></section>'
@@ -435,7 +435,7 @@ function renderProduct(p) {
     offers: p.priceValue ? { '@type': 'Offer', price: String(p.priceValue), priceCurrency: p.currency || 'USD', availability: 'https://schema.org/InStock', url: SITE + '/shop/' + p.slug + '/' } : undefined });
   const ld = { '@context': 'https://schema.org', '@graph': graph };
   const others = products.filter(x => x.slug !== p.slug && (x.category === p.category)).concat(products.filter(x => x.slug !== p.slug && x.category !== p.category)).slice(0, 3);
-  const note = isAffiliate(p) ? "You'll complete your purchase on the seller's website." : 'Secure checkout by Gumroad.';
+  const note = isAffiliate(p) ? "You'll complete your purchase on the seller's website." : 'Secure checkout by Whop.';
   const body = `<section class="post-head"><div class="paws" aria-hidden="true"></div><div class="wrap narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop/">Shop</a> / <span>${esc(p.category || 'Puppy essentials')}</span></nav><h1>${esc(p.title)}</h1></div></section>
 <section class="sec"><div class="wrap prod-page"><div class="prod-media">${productImg(p)}</div><div class="prod-info"><span class="tag">${esc(p.category || 'Puppy essentials')}</span>${p.price ? `<p class="price big">${esc(p.price)}</p>` : ''}<p class="lead-s">${esc(p.short || '')}</p>${buyBtn(p, 'Buy here')}${p.why ? `<div class="why-box"><strong>Why we like it</strong><p>${esc(p.why)}</p></div>` : ''}<ul class="ticks" style="margin-top:26px">${(p.bullets || []).map(x => `<li><svg class="ico"><use href="#i-check"/></svg> ${esc(x)}</li>`).join('')}</ul><p class="muted">${note}${p.shipping ? ' ' + esc(p.shipping) : ''}</p></div></div>
 ${p.description ? `<div class="wrap narrow"><div class="prose" style="margin-top:44px">${p.description}</div></div>` : ''}
@@ -496,7 +496,7 @@ const pages = {
 <p><a class="btn btn-gold" href="/#signup">Get the free guide <svg class="ico"><use href="#i-arrow"/></svg></a></p>
 </div></div></section>` }),
 
-  'starter-kit': () => { const ALL = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'offers.json'), 'utf8')); const OFF = ALL.starterKit; const BUN = ALL.bundle; const COM = ALL.complete; const PB = ALL.playbook; let RP = {}; try { RP = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'products', 'puppy-blues-rescue-plan.json'), 'utf8')); } catch (e) {} const go = (o, label, cls) => o.checkoutUrl ? `<a class="btn ${cls || 'btn-gold'}" href="${o.checkoutUrl}">${label} ${arrow}</a>` : `<a class="btn ${cls || 'btn-gold'}" href="/#signup">Notify me when it opens ${arrow}</a>`; const tick = t => `<li><svg class="ico"><use href="#i-check"/></svg>${t}</li>`; const save = Number(COM.value) - Number(COM.price); const assure = '<ul class="lp-assure"><li>Instant PDF download</li><li>Secure checkout by Lemon Squeezy</li><li>No shipping, digital only</li><li>30-day money-back guarantee</li></ul>'; const prev = (tag, items) => `<div class="lp-prev">${items.map(([n, cap]) => `<a href="/assets/products/prev-${tag}-${n}.jpg" target="_blank" rel="noopener"><img src="/assets/products/prev-${tag}-${n}.jpg" alt="Sample page: ${cap}" width="680" height="880" loading="lazy"><span>${cap}</span></a>`).join('')}</div>`; const next = (a, b) => `<p class="lp-next">${a} ${b}</p>`; return layout({
+  'starter-kit': () => { const ALL = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'offers.json'), 'utf8')); const OFF = ALL.starterKit; const BUN = ALL.bundle; const COM = ALL.complete; const PB = ALL.playbook; let RP = {}; try { RP = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'products', 'puppy-blues-rescue-plan.json'), 'utf8')); } catch (e) {} const go = (o, label, cls) => o.checkoutUrl ? `<a class="btn ${cls || 'btn-gold'}" href="${o.checkoutUrl}">${label} ${arrow}</a>` : `<a class="btn ${cls || 'btn-gold'}" href="/#signup">Notify me when it opens ${arrow}</a>`; const tick = t => `<li><svg class="ico"><use href="#i-check"/></svg>${t}</li>`; const save = Number(COM.value) - Number(COM.price); const assure = '<ul class="lp-assure"><li>Instant PDF download</li><li>Secure checkout by Whop</li><li>No shipping, digital only</li><li>30-day money-back guarantee</li></ul>'; const prev = (tag, items) => `<div class="lp-prev">${items.map(([n, cap]) => `<a href="/assets/products/prev-${tag}-${n}.jpg" target="_blank" rel="noopener"><img src="/assets/products/prev-${tag}-${n}.jpg" alt="Sample page: ${cap}" width="680" height="880" loading="lazy"><span>${cap}</span></a>`).join('')}</div>`; const next = (a, b) => `<p class="lp-next">${a} ${b}</p>`; return layout({
     title: 'New Puppy Starter Kit: Your Puppy\'s First 30 Days | PuppyGuido',
     description: 'A printable 30-day plan, potty schedule, crate checklist, first-week checklist and shopping list for first-time puppy parents. Instant download.',
     urlPath: '/starter-kit/', noindex: true, navCta: { href: (JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'offers.json'), 'utf8')).starterKit.checkoutUrl || '#plans'), label: 'Get the Kit' }, extraHead: '<script defer src="/track.js"></script>',
@@ -538,11 +538,11 @@ ${assure.replace('lp-assure', 'lp-assure center')}
 <div class="lp-guarantee"><svg class="ico"><use href="#i-check"/></svg><div><strong>30-day money-back guarantee.</strong> If it is not useful to you, email <a href="mailto:${EMAIL}">${EMAIL}</a> within 30 days and we will refund you.</div></div></div></section>
 
 <section class="sec tint"><div class="wrap narrow"><h2 class="lp-h">Questions</h2><div class="lp-faq">
-<details><summary>Is this a physical product?</summary><p>No. It is a digital PDF you download and print yourself. You get the link on the thank-you page and by email right after payment. Nothing is shipped.</p></details>
+<details><summary>Is this a physical product?</summary><p>No. It is a digital PDF you download and print yourself. You get access on Whop right after payment and download it there. Nothing is shipped.</p></details>
 <details><summary>Does it work for any breed?</summary><p>Yes. The plan is general. Every puppy learns at their own speed, so adjust the days to your puppy.</p></details>
 <details><summary>What age is it for?</summary><p>First-time puppy parents with a puppy of about 8 weeks to 6 months, in the US, UK, Australia and New Zealand.</p></details>
 <details><summary>Which plan should I pick?</summary><p>The Starter Kit covers the first 30 days. The Complete Bundle adds the Health Tracker and the Training Playbook, so you also have a step-by-step training routine for the months after.</p></details>
-<details><summary>Is checkout secure?</summary><p>Yes. Payment is handled by Lemon Squeezy, our payment partner. We never see your card details.</p></details>
+<details><summary>Is checkout secure?</summary><p>Yes. Payment is handled by Whop, our payment partner. We never see your card details.</p></details>
 <details><summary>Does it cover biting and the puppy blues?</summary><p>The Playbook covers biting. For the feelings of overwhelm, read our free guide on the <a href="/blog/puppy-blues-regret-getting-a-puppy/">puppy blues</a>.</p></details>
 <details><summary>Is this veterinary advice?</summary><p>No. It is general educational information. Please ask your vet about health, vaccines and food.</p></details>
 </div>
@@ -561,10 +561,10 @@ ${RP.gumroadUrl ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" re
 <div class="lp-sticky" id="lp-sticky"><div class="lp-sticky-t"><strong>Starter Kit</strong><span>$${OFF.price}</span></div><div class="lp-sticky-b"><a class="lp-sticky-l" href="#plans">See bundle $${COM.price}</a>${go(OFF, 'Get it')}</div></div>` }); },
   'thank-you-kit': () => { const OFFERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'offers.json'), 'utf8')); const PB = OFFERS.playbook; let RP = {}; try { RP = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'products', 'puppy-blues-rescue-plan.json'), 'utf8')); } catch (e) {} const pbBtn = PB.saleCheckoutUrl ? `<a class="btn btn-gold" href="${PB.saleCheckoutUrl}">Add the Playbook for $${PB.salePrice} ${arrow}</a>` : `<a class="btn btn-gold" href="/blog/">Read our free guides ${arrow}</a>`; return layout({
     title: 'Thank you | PuppyGuido', description: 'Thank you for your order.', urlPath: '/thank-you-kit/', noindex: true,
-    body: `${pageHero('Order confirmed', 'Thank you, <span class="hl white">your kit is on its way</span>', 'We have emailed your download link. It usually arrives within a minute.')}
+    body: `${pageHero('Order confirmed', 'Thank you, <span class="hl white">your kit is on its way</span>', 'Your files are ready in your Whop account.')}
 <section class="sec"><div class="wrap">
 <div class="ty-steps">
-<div class="ty-step"><span class="ty-n">1</span><h3>Check your inbox</h3><p>Your receipt and PDF download link come from our payment partner, Lemon Squeezy, on behalf of PuppyGuido. Not there? Look in Spam or Promotions.</p></div>
+<div class="ty-step"><span class="ty-n">1</span><h3>Open your Whop account</h3><p>Sign in to Whop with the email you used to pay. Your PDF is under your purchase from PuppyGuido, and your receipt is in your inbox.</p></div>
 <div class="ty-step"><span class="ty-n">2</span><h3>Download and print</h3><p>Print the pages you need (US Letter, works on A4 too) or keep the PDF on your phone.</p></div>
 <div class="ty-step"><span class="ty-n">3</span><h3>Start with Week 1</h3><p>Open the Welcome page and follow the Week 1 plan. A calm routine beats a perfect one.</p></div>
 </div>
@@ -577,7 +577,7 @@ ${RP.gumroadUrl ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" re
 <p class="ty-price"><s>$${PB.price}</s> <strong>$${PB.salePrice}</strong></p>
 <ul><li>How puppies learn, and a daily routine that works</li><li>Potty training, crate and alone time, biting, sleep</li><li>Socialization and 8 first cues, step by step</li><li>A 12-week roadmap, 20 brain games, cue cards and trackers</li><li>A gear guide: budget, best value and premium picks</li></ul>
 <p class="lp-cta">${pbBtn}</p>
-<p class="lp-fine">34-page PDF &middot; instant download &middot; secure checkout by Lemon Squeezy &middot; 30-day money-back guarantee. Not now? Your kit is already yours.</p>
+<p class="lp-fine">34-page PDF &middot; instant download &middot; secure checkout by Whop &middot; 30-day money-back guarantee. Not now? Your kit is already yours.</p>
 </div></div>
 
 <h2 class="ty-h">More from PuppyGuido</h2>
@@ -646,12 +646,11 @@ ${RP.gumroadUrl ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" re
 <li><strong>Chat assistant.</strong> Messages you type are sent to our server and then to an AI language-model provider (OpenRouter and the model companies behind it) to generate a reply.</li>
 <li><strong>Google Fonts.</strong> Your browser loads fonts from Google, which means Google receives your IP address when a page loads.</li>
 <li><strong>Meta (Facebook).</strong> Only if you accept cookies: the Meta Pixel, described below.</li>${ADS_ON ? '<li><strong>Google AdSense.</strong> Only if you accept cookies: Google may show ads on our articles and uses cookies and similar technologies to serve and measure them. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">how Google uses data from sites that use its services</a>, and manage ad personalization in <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google Ad Settings</a>.</li>' : ''}
-<li><strong>Lemon Squeezy</strong> is the seller of record and handles checkout, payment and sales tax when you buy the Starter Kit, the bundle or the Playbook. <strong>Whop</strong> handles checkout, payment and delivery when you buy The Puppy Blues Rescue Plan. It receives your name, email address, billing country and payment details. We do not see your card details.</li>
-<li><strong>Gumroad</strong> handles checkout and payment if you buy our paid guide. We do not see your card details.</li>
+<li><strong>Whop</strong> handles checkout, payment and delivery when you buy our paid guides and kits. It receives your name, email address, billing country and payment details. We do not see your card details.</li>
 </ul>
 <p>These providers may process data in countries outside your own, including the United States. They act on our behalf or under their own privacy policies.</p>
 <h2>Cookies and tracking</h2>
-<p>When you first visit, a banner asks whether you accept optional cookies. If you press <strong>Accept</strong>, we load the Meta (Facebook) Pixel. It sets cookies and sends information about your visit (for example the pages you view and button clicks) to Meta, to measure and improve our ads. If you press <strong>Decline</strong> or ignore the banner, the Pixel is not loaded. You can change your mind at any time by clearing this site's data in your browser; the banner will then appear again. If you accepted and then buy something, we also send Meta the purchase (the product, the amount and a hashed, one-way version of your email address) from our server, so Meta can measure whether our ads led to a sale. We send this only if you accepted. ${ADS_ON ? 'If you press <strong>Accept</strong>, we also load Google AdSense, which may show ads and set advertising cookies. If you decline, AdSense is not loaded and no ads are shown.' : 'We do not use other advertising cookies.'}</p>
+<p>When you first visit, a banner asks whether you accept optional cookies. If you press <strong>Accept</strong>, we load the Meta (Facebook) Pixel. It sets cookies and sends information about your visit (for example the pages you view and button clicks) to Meta, to measure and improve our ads. If you press <strong>Decline</strong> or ignore the banner, the Pixel is not loaded. You can change your mind at any time by clearing this site's data in your browser; the banner will then appear again. ${ADS_ON ? 'If you press <strong>Accept</strong>, we also load Google AdSense, which may show ads and set advertising cookies. If you decline, AdSense is not loaded and no ads are shown.' : 'We do not use other advertising cookies.'}</p>
 <h2>Affiliate links</h2>
 <p>Some pages contain affiliate links (for example to Amazon and Temu). If you buy through them we may earn a commission at no extra cost to you. When you click one you leave our site, and the store has its own privacy policy and cookies.</p>
 <h2>Your rights</h2>

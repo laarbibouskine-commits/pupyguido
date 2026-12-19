@@ -12,9 +12,9 @@
   }
   ping('lp_view');
   document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[href*="lemonsqueezy.com/checkout"]');
+    var a = ev.target.closest && ev.target.closest('a[href*="whop.com/checkout/"]');
     if (!a) return;
-    var m = a.href.match(/\/checkout\/buy\/([0-9a-f]{8})/);
+    var m = a.href.match(/\/checkout\/(plan_\w+)/);
     var s = a.closest('header') ? 'nav' : a.closest('.lp-sticky') ? 'sticky' : a.closest('.lp-hero') ? 'hero' : a.closest('#plans') ? 'plans' : 'other';
     ping('buy_click', m && m[1], s);
   }, true);

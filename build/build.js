@@ -390,7 +390,7 @@ ${ctaBox}</div></section>`;
     extraHead: `<script type="application/ld+json">${JSON.stringify(ld)}</script>` });
 }
 
-const GUMROAD_JS = '<script src="https://gumroad.com/js/gumroad.js" async></script>';
+const GUMROAD_JS = ''; // ebook checkout is a plain link to Whop
 const isAffiliate = p => !!p.url && !p.gumroadUrl;
 const arrow = '<svg class="ico"><use href="#i-arrow"/></svg>';
 const buyBtn = (p, label) => {
@@ -399,7 +399,7 @@ const buyBtn = (p, label) => {
     return `<a class="btn btn-gold" href="${p.merchant === 'Amazon' ? esc(p.url) : '/go/' + p.slug + '/'}" target="_blank" rel="sponsored nofollow noopener" aria-label="${esc(l)}: ${esc(p.title)} (affiliate link, opens in a new tab)">${esc(l)} ${arrow}</a>`;
   }
   const l = label || 'Buy now';
-  return `<a class="btn btn-gold" href="${esc(p.gumroadUrl || '#')}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener" aria-label="${esc(l)}: ${esc(p.title)} (opens secure checkout)">${esc(l)} ${arrow}</a>`;
+  return `<a class="btn btn-gold" href="${esc(p.gumroadUrl || '#')}" target="_blank" rel="noopener" aria-label="${esc(l)}: ${esc(p.title)} (opens secure checkout)">${esc(l)} ${arrow}</a>`;
 };
 const productImg = p => p.image ? `<img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" width="600" height="600" loading="lazy">` : '<div class="ph">Photo coming soon</div>';
 
@@ -551,7 +551,7 @@ ${assure.replace('lp-assure', 'lp-assure center')}
 <section class="sec"><div class="wrap"><div class="lp-free"><div><span class="ty-tag">Not ready yet?</span><h2>Start with the free survival guide</h2><p>A short guide to the first days with a new puppy, sent to your inbox. No card needed. You can buy the kit later.</p></div><a class="btn btn-gold" href="/#signup">Get the free guide ${arrow}</a></div></div></section>
 
 <section class="sec tint"><div class="wrap"><h2 class="lp-h">More from PuppyGuido</h2><div class="ty-more">
-${RP.gumroadUrl && !RP.hidden ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" rel="noopener"><img src="${RP.image}" alt="${RP.imageAlt || ''}" width="400" height="500" loading="lazy"><div><span class="ty-tag">${RP.price}</span><h3>The Puppy Blues Rescue Plan</h3><p>A calm 30-day plan with printable trackers for the tired, overwhelmed first weeks.</p><span class="ty-link">See the guide ${arrow}</span></div></a>` : ''}
+${RP.gumroadUrl ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" rel="noopener"><img src="${RP.image}" alt="${RP.imageAlt || ''}" width="400" height="500" loading="lazy"><div><span class="ty-tag">${RP.price}</span><h3>The Puppy Blues Rescue Plan</h3><p>A calm 30-day plan with printable trackers for the tired, overwhelmed first weeks.</p><span class="ty-link">See the guide ${arrow}</span></div></a>` : ''}
 <a class="ty-card" href="/shop/"><div><span class="ty-tag">Free picks</span><h3>Gear we recommend for week one</h3><p>Crates, beds, chews and more, chosen for new puppy parents.</p><span class="ty-link">Browse the shop ${arrow}</span></div></a>
 <a class="ty-card" href="/golden-retriever-puppy-guide/"><div><span class="ty-tag">Breed guide</span><h3>Golden Retriever puppy guide</h3><p>What to expect, and how to plan the first months.</p><span class="ty-link">Read the guide ${arrow}</span></div></a>
 <a class="ty-card" href="/labrador-puppy-guide/"><div><span class="ty-tag">Breed guide</span><h3>Labrador puppy guide</h3><p>Energy, chewing and training, in plain language.</p><span class="ty-link">Read the guide ${arrow}</span></div></a>
@@ -582,7 +582,7 @@ ${RP.gumroadUrl && !RP.hidden ? `<a class="ty-card" href="${RP.gumroadUrl}" targ
 
 <h2 class="ty-h">More from PuppyGuido</h2>
 <div class="ty-more">
-${RP.gumroadUrl && !RP.hidden ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" rel="noopener"><img src="${RP.image}" alt="${RP.imageAlt || ''}" width="400" height="500" loading="lazy"><div><span class="ty-tag">${RP.price}</span><h3>The Puppy Blues Rescue Plan</h3><p>A calm 30-day plan with printable trackers for the tired, overwhelmed first weeks.</p><span class="ty-link">See the guide ${arrow}</span></div></a>` : ''}
+${RP.gumroadUrl ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" rel="noopener"><img src="${RP.image}" alt="${RP.imageAlt || ''}" width="400" height="500" loading="lazy"><div><span class="ty-tag">${RP.price}</span><h3>The Puppy Blues Rescue Plan</h3><p>A calm 30-day plan with printable trackers for the tired, overwhelmed first weeks.</p><span class="ty-link">See the guide ${arrow}</span></div></a>` : ''}
 <a class="ty-card" href="/shop/"><div><span class="ty-tag">Free picks</span><h3>Gear we recommend for week one</h3><p>Crates, beds, chews and more, chosen for new puppy parents.</p><span class="ty-link">Browse the shop ${arrow}</span></div></a>
 <a class="ty-card" href="/blog/puppy-first-night-home/"><div><span class="ty-tag">Free guide</span><h3>Your puppy's first night home</h3><p>What to expect and how to get everyone some sleep.</p><span class="ty-link">Read the guide ${arrow}</span></div></a>
 <a class="ty-card" href="/blog/puppy-potty-training-schedule/"><div><span class="ty-tag">Free guide</span><h3>Potty training schedule by age</h3><p>A simple timetable you can follow from day one.</p><span class="ty-link">Read the guide ${arrow}</span></div></a>
@@ -646,7 +646,7 @@ ${RP.gumroadUrl && !RP.hidden ? `<a class="ty-card" href="${RP.gumroadUrl}" targ
 <li><strong>Chat assistant.</strong> Messages you type are sent to our server and then to an AI language-model provider (OpenRouter and the model companies behind it) to generate a reply.</li>
 <li><strong>Google Fonts.</strong> Your browser loads fonts from Google, which means Google receives your IP address when a page loads.</li>
 <li><strong>Meta (Facebook).</strong> Only if you accept cookies: the Meta Pixel, described below.</li>${ADS_ON ? '<li><strong>Google AdSense.</strong> Only if you accept cookies: Google may show ads on our articles and uses cookies and similar technologies to serve and measure them. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">how Google uses data from sites that use its services</a>, and manage ad personalization in <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google Ad Settings</a>.</li>' : ''}
-<li><strong>Lemon Squeezy</strong> is the seller of record and handles checkout, payment and sales tax when you buy the Starter Kit, the bundle or the Playbook. It receives your name, email address, billing country and payment details. We do not see your card details.</li>
+<li><strong>Lemon Squeezy</strong> is the seller of record and handles checkout, payment and sales tax when you buy the Starter Kit, the bundle or the Playbook. <strong>Whop</strong> handles checkout, payment and delivery when you buy The Puppy Blues Rescue Plan. It receives your name, email address, billing country and payment details. We do not see your card details.</li>
 <li><strong>Gumroad</strong> handles checkout and payment if you buy our paid guide. We do not see your card details.</li>
 </ul>
 <p>These providers may process data in countries outside your own, including the United States. They act on our behalf or under their own privacy policies.</p>
@@ -783,9 +783,6 @@ if (require.main === module) {
       ...(process.env.PRIMARY_REDIRECT_FROM ? [{ source: '/:path*', has: [{ type: 'host', value: process.env.PRIMARY_REDIRECT_FROM }], destination: SITE + '/:path*', permanent: true }] : []),
       { source: '/picks', destination: '/shop/', permanent: true },
       { source: '/picks/', destination: '/shop/', permanent: true },
-      // Puppy Blues ebook hidden while its Gumroad checkout is down
-      { source: '/shop/puppy-blues-rescue-plan', destination: '/shop/', permanent: false },
-      { source: '/shop/puppy-blues-rescue-plan/', destination: '/shop/', permanent: false },
       // Duplicate articles merged into the older guide
       { source: '/blog/why-do-puppies-get-the-zoomies', destination: '/blog/puppy-zoomies/', permanent: true },
       { source: '/blog/why-do-puppies-get-the-zoomies/', destination: '/blog/puppy-zoomies/', permanent: true },

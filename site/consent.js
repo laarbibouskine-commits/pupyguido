@@ -15,6 +15,24 @@
     for (var i = 0; i < ins.length; i++) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} }
   }
 
+  // Google Ads conversion tag: only loaded after Accept (window.PG_GADS is set by the build only when switched on)
+  function loadGads() {
+    var g = window.PG_GADS;
+    if (!g || window.__pgGads) return;
+    window.__pgGads = 1;
+    window.dataLayer = window.dataLayer || [];
+    var gtag = function () { window.dataLayer.push(arguments); };
+    var sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + g.id;
+    document.head.appendChild(sc);
+    gtag('js', new Date());
+    gtag('config', g.id);
+    if (g.purchase && /^\/thank-you-kit\/?$/.test(location.pathname)) gtag('event', 'conversion', { send_to: g.id + '/' + g.purchase });
+    if (g.buy) document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href*="whop.com/checkout/"]');
+      if (a) gtag('event', 'conversion', { send_to: g.id + '/' + g.buy, transport_type: 'beacon' });
+    }, true);
+  }
+
   function loadPixel() {
     if (window.fbq) return;
     !function (f, b, e, v, n, t, s) {
@@ -39,8 +57,20 @@
       var a = ev.target.closest && ev.target.closest('a[href*="whop.com/checkout/"]');
       if (!a) return;
       var m = a.href.match(/\/checkout\/(plan_\w+)/), p = m && PRODUCTS[m[1]];
+      // remember the last buy click, so the thank-you page can report the Purchase
+      if (p) { try { localStorage.setItem('pg_buy', JSON.stringify({ plan: m[1], t: Date.now() })); } catch (e) {} }
       fbq('track', 'InitiateCheckout', p ? { content_ids: [p.id], content_name: p.name, content_type: 'product', value: p.value, currency: 'USD', num_items: 1 } : {});
     }, true);
+    // Purchase: Whop sends kit buyers back to /thank-you-kit/. Counted once, only after a buy click in the last 24 hours.
+    if (/^\/thank-you-kit\/?$/.test(location.pathname)) {
+      try {
+        var b = JSON.parse(localStorage.getItem('pg_buy')), q = b && PRODUCTS[b.plan];
+        if (q && Date.now() - b.t < 864e5) {
+          fbq('track', 'Purchase', { content_ids: [q.id], content_name: q.name, content_type: 'product', value: q.value, currency: 'USD', num_items: 1 });
+          localStorage.removeItem('pg_buy');
+        }
+      } catch (e) {}
+    }
   }
 
   function banner() {
@@ -49,14 +79,14 @@
     document.head.appendChild(st);
     var d = document.createElement('div');
     d.className = 'pg-cc'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookie consent');
-    d.innerHTML = '<p>We use optional cookies (Meta Pixel' + (window.PG_ADS ? ' and Google ads' : '') + ') to measure our ads and show them to the right people. Essential site features work without them. <a href="/privacy/">Privacy</a></p><button class="y" type="button">Accept</button><button class="n" type="button">Decline</button>';
-    d.querySelector('.y').onclick = function () { set('yes'); d.remove(); loadPixel(); loadAds(); };
+    d.innerHTML = '<p>We use optional cookies (Meta Pixel' + (window.PG_ADS || window.PG_GADS ? ' and Google ads' : '') + ') to measure our ads and show them to the right people. Essential site features work without them. <a href="/privacy/">Privacy</a></p><button class="y" type="button">Accept</button><button class="n" type="button">Decline</button>';
+    d.querySelector('.y').onclick = function () { set('yes'); d.remove(); loadPixel(); loadAds(); loadGads(); };
     d.querySelector('.n').onclick = function () { set('no'); d.remove(); };
     document.body.appendChild(d);
   }
 
   var c = get();
-  if (c === 'yes') { loadPixel(); loadAds(); }
+  if (c === 'yes') { loadPixel(); loadAds(); loadGads(); }
   else if (c !== 'no') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', banner); else banner();
   }

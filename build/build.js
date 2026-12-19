@@ -564,7 +564,7 @@ ${RP.gumroadUrl ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" re
     body: `${pageHero('Order confirmed', 'Thank you, <span class="hl white">your kit is on its way</span>', 'Your files are ready in your Whop account.')}
 <section class="sec"><div class="wrap">
 <div class="ty-steps">
-<div class="ty-step"><span class="ty-n">1</span><h3>Open your Whop account</h3><p>Sign in to Whop with the email you used to pay. Your PDF is under your purchase from PuppyGuido, and your receipt is in your inbox.</p></div>
+<div class="ty-step"><span class="ty-n">1</span><h3>Open your Whop account</h3><p><a href="https://whop.com/bouskine/" target="_blank" rel="noopener">Sign in to Whop</a> with the email you used to pay. Your PDF is under your purchase from PuppyGuido, and your receipt is in your inbox.</p></div>
 <div class="ty-step"><span class="ty-n">2</span><h3>Download and print</h3><p>Print the pages you need (US Letter, works on A4 too) or keep the PDF on your phone.</p></div>
 <div class="ty-step"><span class="ty-n">3</span><h3>Start with Week 1</h3><p>Open the Welcome page and follow the Week 1 plan. A calm routine beats a perfect one.</p></div>
 </div>

@@ -15,6 +15,16 @@
       "permanent": true
     },
     {
+      "source": "/shop/puppy-blues-rescue-plan",
+      "destination": "/shop/",
+      "permanent": false
+    },
+    {
+      "source": "/shop/puppy-blues-rescue-plan/",
+      "destination": "/shop/",
+      "permanent": false
+    },
+    {
       "source": "/blog/why-do-puppies-get-the-zoomies",
       "destination": "/blog/puppy-zoomies/",
       "permanent": true

@@ -551,7 +551,7 @@ ${assure.replace('lp-assure', 'lp-assure center')}
 <section class="sec"><div class="wrap"><div class="lp-free"><div><span class="ty-tag">Not ready yet?</span><h2>Start with the free survival guide</h2><p>A short guide to the first days with a new puppy, sent to your inbox. No card needed. You can buy the kit later.</p></div><a class="btn btn-gold" href="/#signup">Get the free guide ${arrow}</a></div></div></section>
 
 <section class="sec tint"><div class="wrap"><h2 class="lp-h">More from PuppyGuido</h2><div class="ty-more">
-${RP.gumroadUrl ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" rel="noopener"><img src="${RP.image}" alt="${RP.imageAlt || ''}" width="400" height="500" loading="lazy"><div><span class="ty-tag">${RP.price}</span><h3>The Puppy Blues Rescue Plan</h3><p>A calm 30-day plan with printable trackers for the tired, overwhelmed first weeks.</p><span class="ty-link">See the guide ${arrow}</span></div></a>` : ''}
+${RP.gumroadUrl && !RP.hidden ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" rel="noopener"><img src="${RP.image}" alt="${RP.imageAlt || ''}" width="400" height="500" loading="lazy"><div><span class="ty-tag">${RP.price}</span><h3>The Puppy Blues Rescue Plan</h3><p>A calm 30-day plan with printable trackers for the tired, overwhelmed first weeks.</p><span class="ty-link">See the guide ${arrow}</span></div></a>` : ''}
 <a class="ty-card" href="/shop/"><div><span class="ty-tag">Free picks</span><h3>Gear we recommend for week one</h3><p>Crates, beds, chews and more, chosen for new puppy parents.</p><span class="ty-link">Browse the shop ${arrow}</span></div></a>
 <a class="ty-card" href="/golden-retriever-puppy-guide/"><div><span class="ty-tag">Breed guide</span><h3>Golden Retriever puppy guide</h3><p>What to expect, and how to plan the first months.</p><span class="ty-link">Read the guide ${arrow}</span></div></a>
 <a class="ty-card" href="/labrador-puppy-guide/"><div><span class="ty-tag">Breed guide</span><h3>Labrador puppy guide</h3><p>Energy, chewing and training, in plain language.</p><span class="ty-link">Read the guide ${arrow}</span></div></a>
@@ -582,7 +582,7 @@ ${RP.gumroadUrl ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" re
 
 <h2 class="ty-h">More from PuppyGuido</h2>
 <div class="ty-more">
-${RP.gumroadUrl ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" rel="noopener"><img src="${RP.image}" alt="${RP.imageAlt || ''}" width="400" height="500" loading="lazy"><div><span class="ty-tag">${RP.price}</span><h3>The Puppy Blues Rescue Plan</h3><p>A calm 30-day plan with printable trackers for the tired, overwhelmed first weeks.</p><span class="ty-link">See the guide ${arrow}</span></div></a>` : ''}
+${RP.gumroadUrl && !RP.hidden ? `<a class="ty-card" href="${RP.gumroadUrl}" target="_blank" rel="noopener"><img src="${RP.image}" alt="${RP.imageAlt || ''}" width="400" height="500" loading="lazy"><div><span class="ty-tag">${RP.price}</span><h3>The Puppy Blues Rescue Plan</h3><p>A calm 30-day plan with printable trackers for the tired, overwhelmed first weeks.</p><span class="ty-link">See the guide ${arrow}</span></div></a>` : ''}
 <a class="ty-card" href="/shop/"><div><span class="ty-tag">Free picks</span><h3>Gear we recommend for week one</h3><p>Crates, beds, chews and more, chosen for new puppy parents.</p><span class="ty-link">Browse the shop ${arrow}</span></div></a>
 <a class="ty-card" href="/blog/puppy-first-night-home/"><div><span class="ty-tag">Free guide</span><h3>Your puppy's first night home</h3><p>What to expect and how to get everyone some sleep.</p><span class="ty-link">Read the guide ${arrow}</span></div></a>
 <a class="ty-card" href="/blog/puppy-potty-training-schedule/"><div><span class="ty-tag">Free guide</span><h3>Potty training schedule by age</h3><p>A simple timetable you can follow from day one.</p><span class="ty-link">Read the guide ${arrow}</span></div></a>
@@ -783,6 +783,9 @@ if (require.main === module) {
       ...(process.env.PRIMARY_REDIRECT_FROM ? [{ source: '/:path*', has: [{ type: 'host', value: process.env.PRIMARY_REDIRECT_FROM }], destination: SITE + '/:path*', permanent: true }] : []),
       { source: '/picks', destination: '/shop/', permanent: true },
       { source: '/picks/', destination: '/shop/', permanent: true },
+      // Puppy Blues ebook hidden while its Gumroad checkout is down
+      { source: '/shop/puppy-blues-rescue-plan', destination: '/shop/', permanent: false },
+      { source: '/shop/puppy-blues-rescue-plan/', destination: '/shop/', permanent: false },
       // Duplicate articles merged into the older guide
       { source: '/blog/why-do-puppies-get-the-zoomies', destination: '/blog/puppy-zoomies/', permanent: true },
       { source: '/blog/why-do-puppies-get-the-zoomies/', destination: '/blog/puppy-zoomies/', permanent: true },

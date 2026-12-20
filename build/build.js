@@ -175,7 +175,10 @@ const pageHero = (kicker, h1, sub) => `<section class="page-hero"><div class="pa
 <h1>${h1}</h1>${sub ? `<p class="lead">${sub}</p>` : ''}</div></section>`;
 
 const ctaBox = `<aside class="cta-box cta-form"><div class="cta-copy"><h3>Get the free New Puppy Survival Guide</h3><p>Checklists, routines and a 14-day plan for your puppy's first days at home. Free, no spam.</p></div><form class="cta-signup" method="POST" enctype="multipart/form-data" action="https://n8n.satinher.com/webhook/pupyguido-lead" onsubmit="return pgSend(event)"><input name="Email address" type="email" placeholder="Your email" autocomplete="email" required aria-label="Email address"><div aria-hidden="true" style="position:absolute;left:-9999px;height:0;overflow:hidden"><input name="website" type="text" tabindex="-1" autocomplete="off"></div><button class="btn btn-gold" type="submit">Send me the free guide</button><p class="cta-fine">No spam. By signing up you agree to our <a href="/privacy/">Privacy Policy</a>.</p><p class="cta-err" role="alert" hidden></p></form><script>function pgSend(e){e.preventDefault();var f=e.target,b=f.querySelector('button'),er=f.querySelector('.cta-err');er.hidden=true;var d=new FormData(f);if(d.get('website')){location.href='/thank-you.html';return false}d.delete('website');d.set('source',location.pathname);b.disabled=true;var t=b.textContent;b.textContent='Sending...';fetch(f.action,{method:'POST',body:d}).then(function(r){if(!r.ok)throw 0;location.href='/thank-you.html'}).catch(function(){b.disabled=false;b.textContent=t;er.textContent='Sorry, something went wrong. Please try again or email hello@puppyguido.com.';er.hidden=false});return false}</script></aside>`;
-const authorBox = (p) => '<aside class="author-box"><strong>By the PuppyGuido editorial team</strong><span>Last reviewed ' + fmtDate(p.updated || p.date) + ' &middot; <a href="/how-we-write/">How we write, check and update our guides</a></span><span>We are not veterinarians. This article is general educational information.</span></aside>';
+const AUTHOR = { name: 'Larbi Bouskine', url: '/about/#author' };
+const HEALTH_CATS = ['Health & Care', 'Health & Development'];
+const healthNotice = (p) => HEALTH_CATS.includes(p.category) ? '<aside class="health-note" role="note"><strong>When to call your vet</strong><p>This article is general education, not a diagnosis or treatment plan. Contact your veterinarian if your puppy seems unwell, is very young or small, will not eat or drink, is weak or very sleepy, or if you are worried. In an emergency, call your nearest emergency vet straight away.</p></aside>' : '';
+const authorBox = (p) => '<aside class="author-box"><strong>Written by <a href="' + AUTHOR.url + '">' + AUTHOR.name + '</a>, founder of PuppyGuido</strong><span>' + (p.updated ? 'Last updated ' + fmtDate(p.updated) : 'Published ' + fmtDate(p.date)) + ' &middot; <a href="/how-we-write/">How we write, check and update our guides</a></span><span>Larbi is not a veterinarian or a dog trainer. Guides are researched from published sources and are general educational information.</span></aside>';
 const sourcesBox = (p) => (p.sources && p.sources.length)
   ? '<aside class="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources and further reading</h2><p>Reputable animal-welfare organisations and published research on the same topic. Use them to double-check advice and for more detail.</p><ul>' + p.sources.map(s => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.org) + ': ' + esc(s.title) + '</a></li>').join('') + '</ul></aside>'
   : '';
@@ -320,7 +323,7 @@ function renderPost(p, all) {
     '@graph': [
       { '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date,
         image: p.midImage ? [SITE + p.image, SITE + p.midImage] : SITE + p.image, mainEntityOfPage: SITE + url,
-        author: { '@type': 'Organization', name: 'PuppyGuido', url: SITE + '/how-we-write/' },
+        author: { '@type': 'Person', name: AUTHOR.name, url: SITE + AUTHOR.url },
         ...(p.sources && p.sources.length ? { citation: p.sources.map(s => s.url) } : {}),
         publisher: { '@type': 'Organization', name: 'PuppyGuido', logo: { '@type': 'ImageObject', url: SITE + '/assets/icon-512.png' } } },
       { '@type': 'BreadcrumbList', itemListElement: [
@@ -336,7 +339,7 @@ function renderPost(p, all) {
 <div class="post-head"><div class="paws" aria-hidden="true"></div><div class="wrap narrow">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / ${catUrl(p.category, all) ? `<a href="${catUrl(p.category, all)}">${esc(p.category)}</a>` : `<span>${esc(p.category)}</span>`}</nav>
 <h1>${esc(p.title)}</h1>
-<p class="meta"><span class="tag">${esc(p.category)}</span> By <a href="/how-we-write/">the PuppyGuido editorial team</a> &middot; <time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated ? ` &middot; Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ''} &middot; ${p.readMinutes} min read</p>
+<p class="meta"><span class="tag">${esc(p.category)}</span> By <a href="${AUTHOR.url}">${AUTHOR.name}</a> &middot; <time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated ? ` &middot; Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ''} &middot; ${p.readMinutes} min read</p>
 </div></div>
 <div class="wrap narrow">
 <figure class="cover-fig">${coverHtml(p, 'page')}</figure>
@@ -345,6 +348,7 @@ ${quickBox(p)}${videoBox(p)}${(() => { const g = withInlineGear(p.html, p); p._i
 ${adSlot('articleEnd')}
 ${gearBox(p)}
 ${printableBox(p) || ctaBox}
+${healthNotice(p)}
 ${sourcesBox(p)}
 ${authorBox(p)}
 ${disclaimer}
@@ -467,6 +471,8 @@ const pages = {
 <li><strong>Beginner-friendly.</strong> No jargon, no judgment.</li>
 <li><strong>Honest about limits.</strong> We share general educational information. We do not replace your veterinarian or a professional trainer. Read <a href="/how-we-write/">how we write and update our guides</a>.</li>
 </ul>
+<h2 id="author">Who is behind PuppyGuido</h2>
+<p><strong>Larbi Bouskine</strong> started PuppyGuido to give first-time puppy parents clear, simple steps. Larbi writes and edits the guides, and is not a veterinarian or a dog trainer. The guides are researched from published sources. Health guides list those sources, and for any health question your veterinarian always comes first.</p>
 <h2>What we offer</h2>
 <p>Right now that is the free <strong>New Puppy Survival Guide</strong>, plus the articles on this blog and a short list of puppy essentials in the shop.</p>
 <p><a class="btn btn-gold" href="/#signup">Get the free guide <svg class="ico"><use href="#i-arrow"/></svg></a></p>
@@ -480,6 +486,8 @@ const pages = {
 <section class="sec"><div class="wrap narrow"><div class="prose">
 <h2>Our promise</h2>
 <p>PuppyGuido is written for first-time puppy parents in the US, UK, Australia and New Zealand. Every guide aims to be practical, kind to puppies and honest about what is normal and what needs a professional.</p>
+<h2>Who writes the guides</h2>
+<p>Every guide is written and edited by <a href="/about/#author">Larbi Bouskine</a>, founder of PuppyGuido. Larbi is not a veterinarian or a dog trainer, and no guide on this site has been reviewed by a veterinarian. That is why health guides link to their sources and tell you when to call your vet.</p>
 <h2>How an article is made</h2>
 <ol>
 <li><strong>We start with real questions.</strong> We look at what new puppy owners actually ask: potty training, crying at night, biting, crates, routines.</li>
@@ -500,6 +508,31 @@ const pages = {
 <p>General information only: our guides do not replace advice from a qualified veterinarian or professional trainer.</p>
 <p><a class="btn btn-gold" href="/#signup">Get the free guide <svg class="ico"><use href="#i-arrow"/></svg></a></p>
 </div></div></section>` }),
+
+  'shop/puppy-first-30-days-planner': () => layout({
+    title: 'Puppy First 30 Days Planner (Coming Soon) | PuppyGuido',
+    description: 'A printable planner for the first 30 days with a new puppy: daily routine, potty, feeding and sleep logs, biting tracker and vet notes. Coming soon.',
+    urlPath: '/shop/puppy-first-30-days-planner/',
+    body: `${pageHero('Coming soon', 'Puppy First 30 <span class="hl white">Days Planner</span>', 'A printable planner to track the first month with your puppy, one page at a time.')}
+<section class="sec"><div class="wrap narrow"><div class="prose">
+<p>This planner is not available yet. We are building it for first-time puppy parents who have just brought a puppy home, or will within the next few weeks. The free guide below is the best place to start today.</p>
+<h2>What we plan to include</h2>
+<ul>
+<li>First-day and first-night checklists</li>
+<li>Daily routine planner</li>
+<li>Potty log, feeding log and sleep and nap tracker</li>
+<li>Biting and chewing tracker</li>
+<li>Socialization checklist and training-progress tracker</li>
+<li>Vet-visit notes and questions to ask the vet</li>
+<li>Weekly review pages</li>
+</ul>
+<p>Format: printable PDF. There is no price or checkout yet, and the contents may change before launch.</p>
+<h2>Start with the free guide</h2>
+<p>The free <strong>New Puppy Survival Guide</strong> has a 14-day plan, checklists and routines you can use right away. We will tell guide subscribers when the planner opens.</p>
+</div>${ctaBox}</div></section>
+<section class="sec tint"><div class="wrap narrow"><h2>Questions</h2>
+<h3>Can I buy it now?</h3><p>Not yet. Nothing is for sale on this page.</p>
+<h3>Will it replace my vet or a trainer?</h3><p>No. It is a tracking tool. PuppyGuido gives general educational information only.</p></div></section>` }),
 
   'starter-kit': () => { const ALL = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'offers.json'), 'utf8')); const OFF = ALL.starterKit; const BUN = ALL.bundle; const COM = ALL.complete; const PB = ALL.playbook; let RP = {}; try { RP = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'products', 'puppy-blues-rescue-plan.json'), 'utf8')); } catch (e) {} const go = (o, label, cls) => o.checkoutUrl ? `<a class="btn ${cls || 'btn-gold'}" href="${o.checkoutUrl}">${label} ${arrow}</a>` : `<a class="btn ${cls || 'btn-gold'}" href="/#signup">Notify me when it opens ${arrow}</a>`; const tick = t => `<li><svg class="ico"><use href="#i-check"/></svg>${t}</li>`; const save = Number(COM.value) - Number(COM.price); const assure = '<ul class="lp-assure"><li>Instant PDF download</li><li>Secure checkout by Whop</li><li>No shipping, digital only</li><li>30-day money-back guarantee</li></ul>'; const prev = (tag, items) => `<div class="lp-prev">${items.map(([n, cap]) => `<a href="/assets/products/prev-${tag}-${n}.jpg" target="_blank" rel="noopener"><img src="/assets/products/prev-${tag}-${n}.jpg" alt="Sample page: ${cap}" width="680" height="880" loading="lazy"><span>${cap}</span></a>`).join('')}</div>`; const next = (a, b) => `<p class="lp-next">${a} ${b}</p>`; return layout({
     title: 'New Puppy Starter Kit: Your Puppy\'s First 30 Days | PuppyGuido',
@@ -724,7 +757,7 @@ function write(rel, content) {
 }
 
 function sitemap(all) {
-  const urls = [['/'], ['/blog/'], ['/shop/'], ['/about/'], ['/how-we-write/'], ['/contact/'], ['/privacy/', '2026-10-17'], ['/terms/'],
+  const urls = [['/'], ['/blog/'], ['/shop/'], ['/about/'], ['/how-we-write/'], ['/shop/puppy-first-30-days-planner/'], ['/contact/'], ['/privacy/', '2026-10-17'], ['/terms/'],
     ...hubCats(all).map(c => [`/blog/category/${CATEGORIES[c].slug}/`]),
     ...all.map(p => [`/blog/${p.slug}/`, p.updated || p.date]), ...products.filter(p => !isAffiliate(p)).map(p => [`/shop/${p.slug}/`])];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;

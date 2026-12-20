@@ -596,3 +596,10 @@ footer a:hover{color:#fff}
 .cat-chips a:hover{background:var(--navy);color:#fff}
 
 .lp-risk{margin:12px 0 0;font-size:15px;color:#d9e3f5}.lp-risk strong{color:var(--gold)}
+
+.health-note{margin:22px 0;padding:14px 18px;border-left:4px solid var(--gold,#f5b83d);background:#fff8e6;border-radius:10px;font-size:15px}
+.health-note strong{display:block;color:var(--navy);margin-bottom:4px}
+.health-note p{margin:0}
+.plan-teaser{border:2px dashed var(--line);border-radius:18px;padding:22px 26px;text-align:center}
+.plan-teaser h3{margin:0 0 6px}
+.plan-teaser p{margin:0 0 12px}

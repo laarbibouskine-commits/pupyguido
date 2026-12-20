@@ -392,7 +392,10 @@ function renderCategory(c, all) {
       { '@type': 'ListItem', position: 3, name: c, item: SITE + catUrl(c, all) } ] } ] };
   const body = `${pageHero('PuppyGuido blog', esc(k.title), esc(k.intro))}
 <section class="sec"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>${esc(c)}</span></nav>
-<div class="cards3">${list.map(card).join('')}</div>
+${(() => { const sh = list.find(x => x.slug === k.startHere); return sh ? `<aside class="start-here"><span class="tag">Start here</span><h2><a href="/blog/${sh.slug}/">${esc(sh.title)}</a></h2><p>${esc(sh.excerpt || sh.description)}</p><a class="btn btn-gold" href="/blog/${sh.slug}/">Read this first ${arrow}</a></aside>` : ''; })()}
+${HEALTH_CATS.includes(c) ? '<aside class="health-note" role="note"><strong>General information only</strong><p>These guides are general education, not veterinary advice. For any health concern, contact your veterinarian.</p></aside>' : ''}
+<h2 class="rel-h">All ${esc(c)} guides</h2>
+<div class="cards3">${list.filter(x => x.slug !== k.startHere).map(card).join('')}</div>
 ${others.length ? `<h2 class="rel-h">More puppy topics</h2><nav class="cat-chips" aria-label="Blog categories">${others.map(x => `<a href="${catUrl(x, all)}">${esc(x)} <span>${all.filter(y => y.category === x).length}</span></a>`).join('')}</nav>` : ''}
 ${ctaBox}</div></section>`;
   return layout({ title: `${k.seoTitle} | PuppyGuido`, description: k.intro.slice(0, 160), urlPath: catUrl(c, all), body,

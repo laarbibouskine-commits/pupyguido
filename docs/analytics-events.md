@@ -11,20 +11,20 @@ Rules: no email address or other personal data in any event. Anything that uses 
 | InitiateCheckout | click on a Whop checkout link | `consent.js` |
 | Purchase | `/thank-you-kit/`, only after a buy click in the last 24h | `consent.js` |
 
-## Requested events and how to map them
-| Requested event | Status | Plan |
+## Requested events and status
+| Requested event | Status | How it fires |
 |---|---|---|
-| guide_form_view | not implemented | fire when the signup form scrolls into view (IntersectionObserver) |
-| guide_form_submit | partly: Lead fires on `/thank-you` | add on successful fetch in `pgSend` and the homepage form, before redirect |
-| guide_delivery_click | not implemented | needs a link click on the thank-you page or in the email. Email clicks must be tracked in Brevo, not on site |
-| planner_cta_click | not implemented | click on links to `/shop/puppy-first-30-days-planner/` |
-| shop_view | not implemented | page view of `/shop/` and product pages |
-| checkout_start | exists as InitiateCheckout | keep as is; planner has no checkout yet |
-| purchase | exists as Purchase | only on the confirmed success route `/thank-you-kit/` |
-| article_cta_click | not implemented | click inside `.cta-box` on `/blog/*` pages, with the article slug |
+| guide_form_view | done | the signup form is at least half visible (once per page) |
+| guide_form_submit | done | the webhook answered OK, right before the redirect to the thank-you page. Invalid email or failed request: no event |
+| guide_delivery_click | not on site | track the link click inside the delivery email in Brevo |
+| planner_cta_click | done | click on any link to `/shop/puppy-first-30-days-planner/` |
+| shop_view | done | page load of `/shop/` and shop product pages |
+| checkout_start | exists as InitiateCheckout (Meta) | planner has no checkout yet |
+| purchase | exists as Purchase (Meta) | only on `/thank-you-kit/` after a recent buy click |
+| article_cta_click | done | click inside the signup box on `/blog/*`, with the article slug only |
 
-## Proposed implementation (not done yet)
-Add one small helper in `consent.js`: `pgTrack(name, params)` that (1) sends a custom event with `va.track` to Vercel Analytics if available and (2) calls `fbq('trackCustom', name, params)` only if the pixel is loaded. Parameters allowed: slug, page path, placement. Never the email.
+## How it works
+`window.pgTrack(name, params)` in `site/consent.js`. It sends a custom event to Vercel Analytics (cookieless) and, only if the Meta Pixel was loaded after Accept, a Meta custom event. Params are only a slug, a path or a placement. Never an email.
 
 ## Verification checklist
 - Decline cookies, then check that no `fbevents.js` request is made and no `pg_consent=accepted` is stored.

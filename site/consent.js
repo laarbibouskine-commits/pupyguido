@@ -1,4 +1,35 @@
 // Cookie consent banner + Meta Pixel (loads only after the visitor accepts)
+// Event helper. No personal data is ever passed in: only a slug, a path or a placement.
+// Vercel Analytics is cookieless. Meta custom events are sent only if the pixel was loaded after Accept.
+window.pgTrack = function (name, params) {
+  try {
+    params = params || {};
+    if (typeof window.va === 'function') window.va('event', { name: name, data: params });
+    if (window.fbq) window.fbq('trackCustom', name, params);
+  } catch (e) {}
+};
+(function () {
+  var p = location.pathname;
+  function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  ready(function () {
+    if (/^\/shop(\/|$)/.test(p)) pgTrack('shop_view', { path: p });
+    var forms = document.querySelectorAll('#pupyguido-form, .cta-signup');
+    if (forms.length && 'IntersectionObserver' in window) {
+      var seen = false, io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting && !seen) { seen = true; pgTrack('guide_form_view', { placement: p }); io.disconnect(); } });
+      }, { threshold: 0.5 });
+      forms.forEach(function (f) { io.observe(f); });
+    }
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t.closest) return;
+      var a = t.closest('a[href*="puppy-first-30-days-planner"]');
+      if (a) pgTrack('planner_cta_click', { placement: p });
+      if (/^\/blog\//.test(p) && t.closest('.cta-box a, .cta-box button')) pgTrack('article_cta_click', { slug: p.replace(/^\/blog\/|\/$/g, '') });
+    }, true);
+  });
+})();
+
 (function () {
   var PIXEL_ID = '1092514180372785', KEY = 'pg_consent';
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }

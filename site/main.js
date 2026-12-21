@@ -52,7 +52,7 @@
     button.disabled = true;
     button.textContent = 'Sending…';
     fetch(form.action, { method: 'POST', body: data })
-      .then(function (r) { if (!r.ok) throw new Error('bad status'); window.location.href = '/thank-you.html'; })
+      .then(function (r) { if (!r.ok) throw new Error('bad status'); if (window.pgTrack) pgTrack('guide_form_submit', { placement: location.pathname }); window.location.href = '/thank-you.html'; })
       .catch(function () {
         button.disabled = false;
         button.innerHTML = label;

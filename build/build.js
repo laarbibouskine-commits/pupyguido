@@ -16,7 +16,9 @@ const jsonAll = fs.existsSync(CONTENT_DIR)
   ? fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, f), 'utf8')))
   : [];
 // Default-deny: a JSON post is public only with an explicit "draft": false (set by a human after review).
-const jsonPosts = jsonAll.filter(p => p.draft === false);
+// Articles merged into another guide: never built (even if re-published by mistake), so they stay out of the sitemap and the 301 redirect below keeps working.
+const MERGED = { 'why-do-puppies-get-the-zoomies': '/blog/puppy-zoomies/', 'puppy-sleep-schedule-and-naps': '/blog/puppy-nap-and-sleep-schedule/' };
+const jsonPosts = jsonAll.filter(p => p.draft === false && !MERGED[p.slug]);
 const draftPosts = jsonAll.filter(p => p.draft !== false);
 const bySlug = new Map();
 for (const p of require('./posts.js').filter(p => p.draft !== true)) bySlug.set(p.slug, p);
@@ -824,10 +826,10 @@ if (require.main === module) {
       { source: '/picks', destination: '/shop/', permanent: true },
       { source: '/picks/', destination: '/shop/', permanent: true },
       // Duplicate articles merged into the older guide
-      { source: '/blog/why-do-puppies-get-the-zoomies', destination: '/blog/puppy-zoomies/', permanent: true },
-      { source: '/blog/why-do-puppies-get-the-zoomies/', destination: '/blog/puppy-zoomies/', permanent: true },
-      { source: '/blog/puppy-sleep-schedule-and-naps', destination: '/blog/puppy-nap-and-sleep-schedule/', permanent: true },
-      { source: '/blog/puppy-sleep-schedule-and-naps/', destination: '/blog/puppy-nap-and-sleep-schedule/', permanent: true },
+      ...Object.entries(MERGED).flatMap(([slug, dest]) => [
+        { source: '/blog/' + slug, destination: dest, permanent: true },
+        { source: '/blog/' + slug + '/', destination: dest, permanent: true }
+      ]),
       ...products.filter(isAffiliate).flatMap(p => [
         { source: '/go/' + p.slug, destination: p.url, permanent: false },
         { source: '/go/' + p.slug + '/', destination: p.url, permanent: false }
